@@ -1,0 +1,23 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:${OPENWEBUI_VERSION}
+    container_name: open-webui
+    restart: unless-stopped
+    volumes:
+      - open-webui:/app/backend/data
+    environment:
+      - TZ=${TIMEZONE}
+    networks:
+      - traefik
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+      - traefik.enable=true
+      - traefik.http.routers.ai.rule=Host(`ai.${DOMAIN}`)
+      - traefik.http.services.ai.loadbalancer.server.port=8080
+
+networks:
+  traefik:
+    external: true
+
+volumes:
+  open-webui:
